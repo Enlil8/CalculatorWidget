@@ -29,28 +29,10 @@ jobs:
       # ── 3. Download Inter font files from Google Fonts ───────────
       #    The font zip contains InterVariable + static weights.
       #    We extract exactly the five weights the project references.
-      - name: Download Inter fonts
-        run: |
-          mkdir -p app/src/main/res/font
-          curl -sL "https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip" -o inter.zip
-          unzip -j inter.zip \
-            "Inter Desktop/Inter-Light.otf" \
-            "Inter Desktop/Inter-Regular.otf" \
-            "Inter Desktop/Inter-Medium.otf" \
-            "Inter Desktop/Inter-SemiBold.otf" \
-            "Inter Desktop/Inter-Bold.otf" \
-            -d /tmp/inter_raw/
+      
 
-          # Rename to match R.font.* references in Typography.kt
-          cp /tmp/inter_raw/Inter-Light.otf    app/src/main/res/font/inter_light.otf
-          cp /tmp/inter_raw/Inter-Regular.otf  app/src/main/res/font/inter_regular.otf
-          cp /tmp/inter_raw/Inter-Medium.otf   app/src/main/res/font/inter_medium.otf
-          cp /tmp/inter_raw/Inter-SemiBold.otf app/src/main/res/font/inter_semibold.otf
-          cp /tmp/inter_raw/Inter-Bold.otf     app/src/main/res/font/inter_bold.otf
 
-          echo "✅ Font files staged:"
-          ls -lh app/src/main/res/font/
-
+          
       # ── 4. Gradle permissions ────────────────────────────────────
       - name: Make gradlew executable
         run: chmod +x ./gradlew
