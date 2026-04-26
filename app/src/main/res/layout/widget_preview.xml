@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    widget_preview.xml — shown in the widget picker gallery.
+    Uses standard RemoteViews (no Glance) so it renders immediately
+    before the Glance content is ready.
+
+    Mirrors the One UI 8 glassmorphism aesthetic via:
+      - @drawable/widget_background  (gradient + rounded corners shape)
+      - Custom color attributes from the Material You / One UI color system
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="bottom|center_horizontal"
+    android:padding="12dp"
+    android:background="@drawable/widget_background"
+    android:clipToOutline="true">
+
+    <!-- Display area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:padding="12dp"
+        android:background="@drawable/display_background"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="125 + 37"
+            android:textColor="#99FFFFFF"
+            android:textSize="13sp"
+            android:gravity="end" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="162"
+            android:textColor="#FFFFFFFF"
+            android:textSize="38sp"
+            android:gravity="end"
+            android:fontFamily="sans-serif-light" />
+    </LinearLayout>
+
+    <!-- Button rows (static preview only) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Row 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="AC"
+                android:gravity="center" android:textColor="#CCFFFFFF" android:textSize="18sp"
+                android:background="@drawable/btn_function" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="+/-"
+                android:gravity="center" android:textColor="#CCFFFFFF" android:textSize="18sp"
+                android:background="@drawable/btn_function" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="%"
+                android:gravity="center" android:textColor="#CCFFFFFF" android:textSize="18sp"
+                android:background="@drawable/btn_function" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="÷"
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="22sp"
+                android:background="@drawable/btn_operator"/>
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="7"
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="20sp"
+                android:background="@drawable/btn_number" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="8"
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="20sp"
+                android:background="@drawable/btn_number" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="9"
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="20sp"
+                android:background="@drawable/btn_number" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="×"
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="22sp"
+                android:background="@drawable/btn_operator"/>
+        </LinearLayout>
+
+        <!-- Bottom row: 0, ., = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:layout_width="0dp" android:layout_weight="2"
+                android:layout_height="52dp" android:text="0"
+                android:gravity="center_vertical" android:paddingStart="22dp"
+                android:textColor="#FFFFFFFF" android:textSize="20sp"
+                android:background="@drawable/btn_number_wide" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="."
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="20sp"
+                android:background="@drawable/btn_number" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="52dp" android:text="="
+                android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="22sp"
+                android:background="@drawable/btn_equals"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="widget_label">Calculator Widget</string>
+    <string name="widget_description">One UI 8 glassmorphism calculator with Material You dynamic colors</string>
+</resources>

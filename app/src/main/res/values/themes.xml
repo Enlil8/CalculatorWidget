@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    themes.xml — Material You dynamic theme base
+    Inherits from Theme.Material3.DynamicColors.DayNight which:
+      - Auto-switches dark/light based on system setting
+      - Applies wallpaper-extracted color palette (Android 12+)
+      - Falls back to Material3 baseline palette on older APIs
+-->
+<resources>
+    <style name="Theme.CalculatorWidget"
+        parent="Theme.Material3.DynamicColors.DayNight">
+
+        <!-- Edge-to-edge: transparent system bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+
+        <!-- Android 16: enforce edge-to-edge by default -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:ignore="NewApi">false</item>
+
+    </style>
+</resources>

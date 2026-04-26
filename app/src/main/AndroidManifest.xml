@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml — Calculator Widget
+    Target: Android 16 (API 36) · minSdk: 31 (Android 12, VibratorManager)
+    Features: Glance AppWidget, Material You, Edge-to-Edge, 16 KB page size
+
+    Key declarations:
+      • android:extractNativeLibs="false" — required for 16 KB page size alignment
+      • android:enableOnBackInvokedCallback="true" — Android 13+ back gesture API
+      • uses-permission VIBRATE — haptic feedback
+      • AppWidgetProvider receiver with Glance categories
+-->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.oneui.calculatorwidget">
+
+    <!-- ── Permissions ──────────────────────────────────── -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Required for dynamic colors on some Samsung firmware builds -->
+    <uses-permission android:name="com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
+        android:protectionLevel="normal" />
+
+    <!-- ── Application ──────────────────────────────────── -->
+    <application
+        android:name=".CalculatorApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.CalculatorWidget"
+        android:supportsRtl="true"
+
+        android:enableOnBackInvokedCallback="true"
+
+        android:extractNativeLibs="false"
+
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
+
+        <!-- ── Main Activity ──────────────────────────── -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|uiMode">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── Glance AppWidget Receiver ─────────────── -->
+        <!--
+            CalculatorWidgetReceiver extends GlanceAppWidgetReceiver which
+            in turn extends BroadcastReceiver. It must be exported so the
+            launcher can send APPWIDGET_UPDATE intents.
+        -->
+        <receiver
+            android:name=".provider.CalculatorWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <!--
+                META-DATA — points to the AppWidget provider info XML.
+                Glance will read resizeMode, minWidth/Height, updatePeriodMillis, etc.
+            -->
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calculator_widget_info" />
+        </receiver>
+
+        <!-- ── Widget Configuration Activity (optional) ─ -->
+        <!--
+            Uncomment to add a configuration screen when the user places the widget.
+        <activity
+            android:name=".ui.WidgetConfigActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        -->
+
+    </application>
+
+</manifest>

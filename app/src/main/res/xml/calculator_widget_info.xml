@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    calculator_widget_info.xml — AppWidget provider metadata
+    Android 16 (API 36) · Glance-compatible
+
+    Size reference (standard launcher grid, 8dp margin):
+      1 cell  = 57dp
+      2 cells = 122dp  (2x57 + 8)
+      3 cells = 187dp
+      4 cells = 252dp
+
+    This widget supports 2×2 (minimum) through 4×4 (full).
+    The Glance SizeMode.Responsive set in CalculatorWidget.kt handles
+    layout switching at 180dp / 270dp / 360dp breakpoints.
+-->
+<appwidget-provider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:description="@string/widget_description"
+
+    android:minWidth="122dp"
+    android:minHeight="122dp"
+
+    android:minResizeWidth="122dp"
+    android:minResizeHeight="122dp"
+
+    android:maxResizeWidth="360dp"
+    android:maxResizeHeight="360dp"
+
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+
+    android:updatePeriodMillis="0"
+
+    android:resizeMode="horizontal|vertical"
+
+    android:widgetCategory="home_screen|keyguard"
+
+    android:widgetFeatures="reconfigurable|configuration_optional"
+
+    android:previewLayout="@layout/widget_preview"
+
+    android:initialLayout="@layout/widget_loading"
+
+    android:configure="com.oneui.calculatorwidget.ui.WidgetConfigActivity"
+    />
